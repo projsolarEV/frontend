@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light dark; }
+body { @apply bg-zinc-50 text-zinc-900; }
+
+@layer components {
+  .auth-card {
+    @apply relative w-full overflow-hidden rounded-[28px] border border-white/70 bg-white/80 shadow-xl backdrop-blur-lg transition-all duration-500 md:grid md:grid-cols-[1.2fr_1fr];
+  }
+
+  .auth-card:hover {
+    @apply -translate-y-1 shadow-2xl;
+  }
+
+  .auth-visual {
+    @apply relative hidden h-full overflow-hidden md:flex;
+  }
+
+  .auth-visual-img {
+    @apply absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out;
+  }
+
+  .auth-card:hover .auth-visual-img {
+    @apply scale-105;
+  }
+
+  .auth-visual-overlay {
+    @apply absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/40 to-transparent p-10 text-white;
+  }
+
+  .auth-pill {
+    @apply inline-flex items-center gap-2 self-start rounded-full border border-white/40 bg-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/90 backdrop-blur;
+  }
+
+  .auth-visual-title {
+    @apply mt-6 text-2xl font-semibold leading-tight text-white;
+  }
+
+  .auth-visual-copy {
+    @apply mt-3 max-w-xs text-sm text-white/80;
+  }
+
+  .auth-form {
+    @apply flex flex-col gap-8 px-8 py-10 md:px-10;
+  }
+
+  .auth-header {
+    @apply space-y-2;
+  }
+
+  .auth-title {
+    @apply text-2xl font-semibold text-zinc-900;
+  }
+
+  .auth-subtitle {
+    @apply text-sm text-zinc-500;
+  }
+
+  .auth-fields {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .auth-fields-single {
+    @apply grid gap-4;
+  }
+
+  .auth-field {
+    @apply flex flex-col gap-1 text-sm font-medium text-zinc-600;
+  }
+
+  .auth-field span {
+    @apply text-xs uppercase tracking-wide text-zinc-500;
+  }
+
+  .auth-field-col-span {
+    @apply md:col-span-2;
+  }
+
+  .auth-input {
+    @apply rounded-2xl border border-white/60 bg-white/90 px-4 py-3 text-sm font-medium text-zinc-800 shadow-inner transition placeholder:text-zinc-400 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200/80;
+  }
+
+  .auth-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 hover:from-indigo-500 hover:to-sky-500 disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .auth-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-white/70 bg-white/90 px-5 py-3 text-sm font-semibold text-zinc-800 shadow-lg shadow-black/10 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70;
+  }
+
+  .auth-welcome {
+    @apply relative w-full max-w-4xl overflow-hidden rounded-[32px] border border-white/70 shadow-2xl shadow-sky-500/10;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .auth-welcome::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent;
+  }
+
+  .auth-welcome-overlay {
+    @apply relative z-10 flex flex-col gap-6 p-10 text-white md:w-3/4;
+  }
+
+  .auth-welcome-title {
+    @apply text-3xl font-semibold leading-tight;
+  }
+
+  .auth-welcome-copy {
+    @apply text-sm text-white/80;
+  }
+
+  .auth-welcome-actions {
+    @apply flex flex-col gap-3 sm:flex-row;
+  }
+}
